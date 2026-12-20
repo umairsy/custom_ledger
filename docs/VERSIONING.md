@@ -11,12 +11,22 @@ Custom Ledger supports Frappe v15 and v16 in parallel. Development happens on
 
 The application code is identical on all branches — Custom Ledger uses only stable
 core Frappe APIs (`frappe.get_doc`, `frappe.db.*`, `frappe.get_meta`,
-`frappe.cache`, …) that behave the same in v15 and v16. The **only** differences
+`frappe.cache`, …) that behave the same in v15 and v16. The differences
 between the branches are version-metadata:
 
 - `pyproject.toml` → `requires-python` and the (commented) `frappe~=` pin
 - `README.md` → version badges, the Requirements section, and the compatibility table
 - `.github/workflows/ci.yml` → the `FRAPPE_BRANCH` the tests run against
+
+**One deliberate feature divergence (v16-only, planned):** the embedded **Insights
+dashboard** uses a Frappe v16 mechanism that does not exist on v15. Once built, its artifacts
+(the standard `Dashboard` record, the Insights Dashboard v3 / query / charts, the
+`custom_ledger/custom_ledger/custom_ledger_dashboard/…` companion file) live on
+`main` and `version-16` **only**, and must **not** be cherry-picked to `version-15`.
+The detector in `core/insights_integration.py` degrades to the native dashboard
+page everywhere, so `version-15` keeps a working dashboard. See
+[`INSIGHTS_DASHBOARD.md`](INSIGHTS_DASHBOARD.md). The AI-guided **Flow skill**
+(`skills/ledger-config/`) is version-agnostic and lands on all three branches.
 
 Keep those files in mind when porting a change — they are the expected conflict
 points during a cherry-pick, and the resolution is always "keep each branch's own

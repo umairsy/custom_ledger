@@ -1,8 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Custom Ledger">
-  <rect width="64" height="64" rx="14" fill="#0F6E56"/>
-  <rect x="16" y="14" width="32" height="36" rx="3" fill="#ffffff"/>
-  <rect x="22" y="14" width="3" height="36" fill="#0F6E56" opacity="0.25"/>
-  <rect x="29" y="21" width="13" height="3" rx="1.5" fill="#0F6E56"/>
-  <rect x="29" y="30" width="13" height="3" rx="1.5" fill="#0F6E56"/>
-  <rect x="29" y="39" width="9" height="3" rx="1.5" fill="#993C1D"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Custom Ledger">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#128368"/>
+      <stop offset="1" stop-color="#0E6450"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded badge -->
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+
+  <!-- Back page edge (gives the ledger depth) -->
+  <rect x="150" y="104" width="228" height="304" rx="20" fill="#0B4E3E"/>
+
+  <!-- Ledger cover / page -->
+  <rect x="128" y="96" width="228" height="304" rx="20" fill="#FFFFFF"/>
+
+  <!-- Binding spine -->
+  <rect x="170" y="96" width="10" height="304" fill="#0F6E56" opacity="0.18"/>
+
+  <!-- Ledger lines -->
+  <rect x="210" y="150" width="112" height="16" rx="8" fill="#0F6E56"/>
+  <rect x="210" y="196" width="112" height="16" rx="8" fill="#0F6E56" opacity="0.55"/>
+  <rect x="210" y="242" width="80"  height="16" rx="8" fill="#0F6E56" opacity="0.55"/>
+
+  <!-- Balance underline (the "closed" ledger) in terracotta accent -->
+  <rect x="210" y="320" width="112" height="18" rx="9" fill="#993C1D"/>
+
+  <!-- Balanced-ledger check badge -->
+  <circle cx="356" cy="356" r="56" fill="#993C1D"/>
+  <path d="M332 356 l16 16 l30 -34" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
