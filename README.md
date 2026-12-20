@@ -10,7 +10,7 @@
 
 *Turn changes on any Frappe/ERPNext DocType into a proper ledger, with running balances, an opening/closing report, and an analytics dashboard. You describe what to track in a Ledger Config; Custom Ledger generates everything else.*
 
-[Quick Start](#quick-start) • [User Manual](USER_MANUAL.md) • [Ledger Types](#ledger-types) • [How it works](#how-it-works) • [Support](#support) • [Privacy Policy](#privacy-policy) • [Terms of Use](#terms-of-use)
+[Quick Start](#quick-start) • [User Manual](USER_MANUAL.md) • [Ledger Types](#ledger-types) • [How it works](#how-it-works) • [Integrations](#integrations-optional) • [Support](#support) • [Privacy Policy](#privacy-policy) • [Terms of Use](#terms-of-use)
 
 ---
 
@@ -59,6 +59,26 @@ Custom Ledger closes that gap. Define a **Ledger Config**, and it automatically 
 3. **Read the ledger.** Open the Custom Ledger report or the dashboard, or click **View Ledger** on any record.
 
 For step-by-step setup of both ledger types, see the [User Manual](USER_MANUAL.md).
+
+## Integrations (optional)
+
+Both integrations are **opt-in and self-detecting** — Custom Ledger installs and runs
+without either, and simply offers more when they are present.
+
+- **Insights dashboard (Frappe v16, planned).** The **View → Dashboard** button
+  can already route to an [Insights](https://github.com/frappe/insights)
+  dashboard embedded in the Desk. That needs Insights v3.50+ and
+  *System Settings → Dashboards = Insights*. The dashboard itself will ship once
+  Insights v3.50 is released. Until then, and always on v15 or on sites without
+  Insights, the built-in dashboard page opens. There is nothing to configure. See
+  [docs/INSIGHTS_DASHBOARD.md](docs/INSIGHTS_DASHBOARD.md).
+- **AI-guided setup with Frappe Flow.** If the
+  [Flow](https://github.com/frappe/flow) app is installed, the shipped
+  `ledger-config` skill lets a user **create a Ledger Config by conversation** —
+  the assistant asks what to track, offers the valid fields, creates the config
+  (respecting its immutable structural fields), and points to the entries and
+  dashboard. Flow is AGPL-3.0; Custom Ledger only ships a skill description that
+  targets it (no code linkage), so the GPL-3.0 licensing of this app is unaffected.
 
 ## Requirements
 

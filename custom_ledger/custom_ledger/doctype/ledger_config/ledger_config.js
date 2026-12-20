@@ -1,5 +1,5 @@
 // Copyright (c) 2026, Custom Ledger Contributors
-// License: TBD. See license.txt
+// License: GNU General Public License v3. See license.txt
 
 frappe.ui.form.on("Ledger Config", {
     refresh: function (frm) {
@@ -22,10 +22,21 @@ frappe.ui.form.on("Ledger Config", {
                 });
             }, __("View"));
             frm.add_custom_button(__("Dashboard"), function () {
-                window.open(
-                    "/app/ledger-dashboard?config=" + encodeURIComponent(frm.doc.name),
-                    "_blank"
-                );
+                // Ask the server where to go: the embedded Insights dashboard on
+                // sites that have it, otherwise the built-in dashboard page. Falls
+                // back to the native page if the probe fails for any reason.
+                const native_url =
+                    "/app/ledger-dashboard?config=" + encodeURIComponent(frm.doc.name);
+                frappe.call({
+                    method: "custom_ledger.core.insights_integration.get_dashboard_route",
+                    args: { ledger_config: frm.doc.name },
+                    callback: function (r) {
+                        window.open((r.message && r.message.url) || native_url, "_blank");
+                    },
+                    error: function () {
+                        window.open(native_url, "_blank");
+                    },
+                });
             }, __("View"));
 
             // Maintenance — integrity check + reposting.
